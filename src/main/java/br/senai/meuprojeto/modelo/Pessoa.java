@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -13,15 +14,20 @@ public class Pessoa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
+
     private String nome;
     private String telefone;
     private Integer idade;
     private LocalDate dataContrato;
     private BigDecimal salario;
 
+    // Construtor vazio (obrigatório para o JPA)
+    public Pessoa() {
+    }
+
     // Construtor completo
-    public Pessoa(Integer id, String nome, String telefone, Integer idade, LocalDate dataContrato, BigDecimal salario) {
+    public Pessoa(Long id, String nome, String telefone, Integer idade, LocalDate dataContrato, BigDecimal salario) {
         this.id = id;
         this.nome = nome;
         this.telefone = telefone;
@@ -30,12 +36,12 @@ public class Pessoa {
         this.salario = salario;
     }
 
-    // Getters e
-    public Integer getId(){
+    // Getters e Setters
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id){
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -55,7 +61,7 @@ public class Pessoa {
         this.telefone = telefone;
     }
 
-    public int getIdade() {
+    public Integer getIdade() {
         return idade;
     }
 
